@@ -1,0 +1,51 @@
+[build-system]
+requires = ["scikit-build-core>=0.11.3,<1", "pybind11>=2.13,<4", "numpy>=1.24"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "iceindex"
+version = "0.1.0"
+authors = [{name = "Nick Oak"}]
+description = "Index finite ice Ih orientations and replay GenIce3 seeds as GROMACS frames"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+readme = "README.md"
+license = "PolyForm-Noncommercial-1.0.0"
+license-files = ["LICENSE", "NOTICE.md"]
+
+[project.urls]
+Repository = "https://github.com/btw-research/iceindex"
+Issues = "https://github.com/btw-research/iceindex/issues"
+
+[project.scripts]
+ice-gro = "iceindex.cli:main"
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+genice = ["genice3==3.1.3", "genice-core==1.6.1", "networkx==3.7", "numpy==2.5.5"]
+
+[tool.scikit-build]
+cmake.version = ">=3.18"
+cmake.args = ["-DICE_PYTHON=ON", "-DICE_TOOLS=OFF"]
+wheel.packages = []
+sdist.exclude = ["*"]
+sdist.include = [
+  "pyproject.toml", "/CMakeLists.txt", "LICENSE", "NOTICE.md", "CITATION.cff",
+  "README.md", "AGENTS.md", "binding.cpp", "split_binding.cpp", "sectors.cpp",
+  "index.hpp", "layer.hpp", "randomstate.hpp", "refine.hpp",
+  "oracle.py", "geometry.py", "bench_stream.py",
+  "src/iceindex/__init__.py", "src/iceindex/batch.py", "src/iceindex/cli.py",
+  "src/iceindex/compat.py", "src/iceindex/molecules.py",
+  "src/iceindex/data/ih1.json", "src/iceindex/data/ih2.json",
+  "src/iceindex/data/map1.json", "src/iceindex/data/map2.json",
+  "src/iceindex/data/population1.csv", "src/iceindex/data/population2.csv",
+  "src/iceindex/notices/core.txt", "src/iceindex/notices/genice2.txt",
+  "src/iceindex/notices/genice3.txt", "src/iceindex/notices/numpy.txt",
+  "src/iceindex/notices/networkx.txt",
+  "tests/test_extreme.py",
+  "tests/test_index.py", "tests/test_simulation.py", "tests/test_compat.py",
+  "tests/test_cli.py", "tests/test_stream.py",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

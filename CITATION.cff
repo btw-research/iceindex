@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "Cite Iceindex when using this software. Credit GenIce3 and genice-core separately for their geometry and generation methods. OpenAI Codex assisted with development and writing."
+title: "Iceindex"
+type: software
+version: "0.1.0"
+authors:
+  - given-names: Nick
+    family-names: Oak
+repository-code: "https://github.com/btw-research/iceindex"
+license-url: "https://polyformproject.org/licenses/noncommercial/1.0.0"
+references:
+  - type: software
+    title: "GenIce3"
+    authors:
+      - given-names: Masakazu
+        family-names: Matsumoto
+    repository-code: "https://github.com/genice-dev/GenIce3"
+    version: "3.1.3"
+    license: MIT
+  - type: software
+    title: "genice-core"
+    authors:
+      - given-names: Masakazu
+        family-names: Matsumoto
+    repository-code: "https://github.com/genice-dev/genice-core"
+    version: "1.6.1"
+    license: MIT
