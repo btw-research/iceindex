@@ -1,16 +1,12 @@
 """Check every small rank, including agreement with the independent bond oracle."""
 
 import os
-import sys
 from collections import Counter
 from fractions import Fraction
-from pathlib import Path
 
 import numpy as np
 import pytest
 from iceindex import Index, population, scaled_variance, second_moments
-
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from oracle import enumerate_ice, winding_map
 
 

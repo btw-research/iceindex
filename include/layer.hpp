@@ -1,5 +1,5 @@
 #pragma once
-// Periodic hexagonal ice. See geometry.py and README.md for conventions.
+// Periodic hexagonal ice. See tests/geometry.py and README.md for conventions.
 // A slab contains M*Z vertices on each side of a honeycomb layer. The small
 // exact examples use M=2,4 and Z=2,3,4. A boundary word uses one bit per vertical edge.
 

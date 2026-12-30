@@ -152,7 +152,7 @@ if __name__ == "__main__":
         "fixture",
         type=Path,
         nargs="?",
-        default=Path(__file__).parent / "src" / "iceindex" / "data" / "ih1.json",
+        default=Path(__file__).resolve().parents[1] / "src" / "iceindex" / "data" / "ih1.json",
     )
     cli.add_argument("--write", type=Path)
     opts = cli.parse_args()

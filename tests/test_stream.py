@@ -5,11 +5,8 @@ import json
 import platform
 import sys
 from importlib.metadata import version
-from pathlib import Path
 
 import pytest
-
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from bench_stream import check_files, main
 
 

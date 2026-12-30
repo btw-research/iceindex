@@ -31,9 +31,11 @@ wheel.packages = []
 sdist.exclude = ["*"]
 sdist.include = [
   "pyproject.toml", "/CMakeLists.txt", "LICENSE", "NOTICE.md", "CITATION.cff",
-  "README.md", "AGENTS.md", "binding.cpp", "split_binding.cpp", "sectors.cpp",
-  "index.hpp", "layer.hpp", "randomstate.hpp", "refine.hpp",
-  "oracle.py", "geometry.py", "bench_stream.py",
+  "/README.md", "AGENTS.md", "APPLICATIONS.md",
+  "evidence/README.md", "evidence/paired.csv",
+  "src/binding.cpp", "src/split_binding.cpp", "src/sectors.cpp",
+  "include/index.hpp", "include/layer.hpp", "include/randomstate.hpp", "include/refine.hpp",
+  "tests/oracle.py", "tests/geometry.py", "experiments/bench_stream.py",
   "src/iceindex/__init__.py", "src/iceindex/batch.py", "src/iceindex/cli.py",
   "src/iceindex/compat.py", "src/iceindex/molecules.py",
   "src/iceindex/data/ih1.json", "src/iceindex/data/ih2.json",
@@ -49,3 +51,4 @@ sdist.include = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["tests", "experiments"]

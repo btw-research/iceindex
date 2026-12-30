@@ -1,5 +1,5 @@
 // Exact numbers of labelled ice-rule states at each integer winding vector.
-// Compare all small entries against oracle.py by sorting the output rows.
+// Compare all small entries against tests/oracle.py by sorting the output rows.
 #include "layer.hpp"
 #include <boost/multiprecision/cpp_int.hpp>
 #include <chrono>
@@ -297,12 +297,22 @@ template <int M, int Z = M, int Y = M> void collect(int first, int last, bool fu
 }
 } // namespace ice
 
-int main(int argc, char** argv) try {
-    if (argc < 2 || argc > 5) {
-        throw std::invalid_argument("sectors REPLICATION [FIRST LAST [full]]");
+namespace {
+int decimal_argument(const std::string& value) {
+    if (value.empty() || value.find_first_not_of("0123456789") != std::string::npos) {
+        throw std::invalid_argument("expected a nonnegative decimal integer");
     }
-    int r = std::stoi(argv[1]), lo = argc < 3 ? 0 : std::stoi(argv[2]),
-        hi = argc < 4 ? -1 : std::stoi(argv[3]);
+    return std::stoi(value);
+}
+} // namespace
+
+int main(int argc, char** argv) try {
+    if (argc != 2 && argc != 4 && argc != 5) {
+        throw std::invalid_argument("ice-sectors REPLICATION [FIRST LAST [full]]");
+    }
+    const int r = decimal_argument(argv[1]);
+    const int lo = argc == 2 ? 0 : decimal_argument(argv[2]);
+    const int hi = argc == 2 ? -1 : decimal_argument(argv[3]);
     bool full = argc == 5 && std::string(argv[4]) == "full";
     if (argc == 5 && !full) {
         throw std::invalid_argument("unexpected option");

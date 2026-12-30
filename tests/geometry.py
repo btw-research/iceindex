@@ -105,7 +105,7 @@ def main():
     opts = parser.parse_args()
     if opts.out:
         opts.out.mkdir()
-    data = Path(__file__).parent / "src" / "iceindex" / "data"
+    data = Path(__file__).resolve().parents[1] / "src" / "iceindex" / "data"
     for rep in (1, 2):
         for name, obj in extract(rep).items():
             raw = json.dumps(obj, sort_keys=True) + "\n"
